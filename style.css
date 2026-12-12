@@ -61,6 +61,149 @@ body {
 }
 
 /* ==========================================================================
+   Cross-Page Transition Veil (Center-Split Obsidian & Amethyst — Zero blur)
+   ========================================================================== */
+
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.page-transition.is-leaving {
+  pointer-events: auto;
+}
+
+.page-transition-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: #06060a;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.48s ease 0.24s;
+}
+
+.page-transition-half--top {
+  top: 0;
+  border-bottom: 1px solid rgba(135, 124, 232, 0.55);
+  transform: translateY(-102%);
+}
+
+.page-transition-half--bottom {
+  bottom: 0;
+  border-top: 1px solid rgba(135, 124, 232, 0.55);
+  transform: translateY(102%);
+}
+
+.page-transition.is-entering .page-transition-half {
+  transform: translateY(0);
+  opacity: 1;
+  transition: none;
+}
+
+.page-transition.is-leaving .page-transition-half {
+  transform: translateY(0);
+  opacity: 1;
+  transition:
+    transform 0.44s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.24s ease;
+}
+
+.page-transition-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  z-index: 2;
+  height: 2px;
+  margin-top: -1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(135, 124, 232, 0.45) 18%,
+    var(--accent-amethyst) 50%,
+    rgba(135, 124, 232, 0.45) 82%,
+    transparent 100%
+  );
+  transform: scaleX(0);
+  opacity: 0;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+  will-change: transform, opacity;
+}
+
+.page-transition.is-entering .page-transition-line {
+  transform: scaleX(1);
+  opacity: 0.95;
+  transition: none;
+}
+
+.page-transition.is-leaving .page-transition-line {
+  transform: scaleX(1);
+  opacity: 0.95;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+    opacity 0.28s ease 0.14s;
+}
+
+.page-transition-mark {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  background: #06060a;
+  border: 1px solid rgba(135, 124, 232, 0.45);
+  border-radius: var(--radius-xs);
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 0.28s ease,
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.page-transition.is-leaving .page-transition-mark {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 0.32s ease 0.18s,
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+.page-transition-mark img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.page-transition-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--ink-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
    Atmospheric Background Stage (snow.mp4 + instant bg2.jpg fallback)
    ========================================================================== */
 

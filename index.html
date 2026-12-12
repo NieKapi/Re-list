@@ -28,8 +28,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <noscript><style>.page-transition{display:none!important}</style></noscript>
 </head>
 <body class="scene-snow">
+  <!-- Cinematic obsidian-amethyst cross-page transition veil -->
+  <div class="page-transition is-entering" id="page-transition" aria-hidden="true">
+    <div class="page-transition-half page-transition-half--top"></div>
+    <div class="page-transition-half page-transition-half--bottom"></div>
+    <div class="page-transition-line"></div>
+    <div class="page-transition-mark">
+      <img src="assets/img/favicon.png" alt="" width="28" height="28" decoding="async">
+      <span class="page-transition-label" id="page-transition-label">LIST</span>
+    </div>
+  </div>
   <!-- Lightweight atmospheric backdrop (animated snow.mp4 + instant bg2.jpg fallback) -->
   <div class="bg-stage" aria-hidden="true">
     <div class="bg-image" id="bg-image"></div>
@@ -147,7 +158,7 @@
 
     <div class="drawer-section-label">NAWIGACJA</div>
     <nav class="drawer-nav">
-      <a href="../main_site/index.html" class="drawer-link" id="nav-link-main">
+      <a href="../main_site/index.html" class="drawer-link" id="nav-link-main" data-transition-label="COUNTER">
         <span class="drawer-link-index">01</span>
         <span class="drawer-link-body">
           <span class="drawer-link-title">Odliczanie</span>
@@ -155,7 +166,7 @@
         </span>
       </a>
 
-      <a href="index.html" class="drawer-link is-current" id="nav-link-rankings" aria-current="page">
+      <a href="index.html" class="drawer-link is-current" id="nav-link-rankings" data-transition-label="LIST" aria-current="page">
         <span class="drawer-link-index">02</span>
         <span class="drawer-link-body">
           <span class="drawer-link-title">Rankingi</span>
