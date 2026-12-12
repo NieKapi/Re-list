@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="Re:COUNTER — Rankingi Re:Zero: oceny odcinków 1–10, Tier Lista S–D oraz oceny postaci.">
+  <meta name="theme-color" content="#877ce8">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Re:COUNTER">
+  <meta property="og:title" content="Re:COUNTER — Rankingi Re:Zero">
+  <meta property="og:description" content="Oceny odcinków (1–10), interaktywna Tier Lista oraz ranking postaci Re:Zero (S1–S4).">
+  <title>Re:COUNTER — Rankingi Re:Zero</title>
+
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="scene-snow">
+  <!-- Lightweight atmospheric backdrop (animated snow.mp4 + instant bg2.jpg fallback) -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-image" id="bg-image"></div>
+    <video
+      class="bg-video"
+      id="bg-video"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="auto"
+      poster="assets/img/bg2.jpg"
+      aria-hidden="true"
+    >
+      <source src="assets/video/snow.mp4" type="video/mp4">
+    </video>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <!-- Minimal top bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button
+        type="button"
+        class="nav-trigger"
+        id="nav-trigger"
+        aria-expanded="false"
+        aria-controls="side-drawer"
+        aria-label="Otwórz menu nawigacji"
+        title="Otwórz menu (Re:COUNTER)"
+      >
+        <svg class="nav-trigger-bars" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <line x1="3" y1="7" x2="21" y2="7"/>
+          <line x1="3" y1="12" x2="17" y2="12"/>
+          <line x1="3" y1="17" x2="21" y2="17"/>
+        </svg>
+        <img src="assets/img/favicon.png" alt="Re:" class="topbar-icon" width="20" height="20" decoding="async">
+        <span class="mono-label topbar-brand">COUNTER</span>
+        <span class="pulse-dot" id="global-status-dot" aria-hidden="true"></span>
+      </button>
+
+      <div class="topbar-controls">
+        <!-- Looped 2-track OST player -->
+        <div class="audio-bar" id="audio-bar" role="region" aria-label="Odtwarzacz muzyki Re:Zero">
+          <button type="button" class="audio-btn" id="audio-toggle" aria-label="Odtwórz lub wstrzymaj muzykę" title="Odtwórz / wstrzymaj muzykę (pętla 2 utworów)">
+            <svg class="icon-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4"/>
+            </svg>
+            <svg class="icon-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16"/>
+              <rect x="14" y="4" width="4" height="16"/>
+            </svg>
+          </button>
+
+          <button type="button" class="audio-track-btn" id="audio-track-btn" title="Kliknij, aby odtworzyć lub wstrzymać">
+            <span class="audio-track-name" id="audio-track-name">Memento</span>
+            <span class="audio-track-idx" id="audio-track-idx">1/2</span>
+          </button>
+
+          <button type="button" class="audio-btn audio-btn--next" id="audio-next" aria-label="Następny utwór" title="Następny utwór w pętli">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="5 4 15 12 5 20 5 4"/>
+              <rect x="17" y="4" width="2.5" height="16"/>
+            </svg>
+          </button>
+
+          <input
+            type="range"
+            id="audio-volume"
+            class="audio-volume"
+            min="0"
+            max="100"
+            step="5"
+            value="35"
+            aria-label="Głośność muzyki"
+            title="Głośność muzyki"
+          >
+        </div>
+      </div>
+    </div>
+    <div class="audio-progress-track" aria-hidden="true">
+      <div class="audio-progress-fill" id="audio-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Slide-out left navigation drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="side-drawer" id="side-drawer" aria-label="Menu stron Re:COUNTER" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-brand">
+        <img src="assets/img/favicon.png" alt="Re:" class="topbar-icon" width="22" height="22" decoding="async">
+        <span class="mono-label topbar-brand">COUNTER</span>
+      </div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Zamknij menu" title="Zamknij (Esc)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-section-label">NAWIGACJA</div>
+    <nav class="drawer-nav">
+      <a href="../main_site/index.html" class="drawer-link" id="nav-link-main">
+        <span class="drawer-link-index">01</span>
+        <span class="drawer-link-body">
+          <span class="drawer-link-title">Odliczanie</span>
+          <span class="drawer-link-sub">Licznik dzienny, S1&ndash;S4 i symulator</span>
+        </span>
+      </a>
+
+      <a href="index.html" class="drawer-link is-current" id="nav-link-rankings" aria-current="page">
+        <span class="drawer-link-index">02</span>
+        <span class="drawer-link-body">
+          <span class="drawer-link-title">Rankingi</span>
+          <span class="drawer-link-sub">Oceny odcinków, Tier Lista i postacie</span>
+        </span>
+      </a>
+    </nav>
+
+    <div class="drawer-footer">
+      <span>RE:ZERO &middot; ZAKŁAD 2026</span>
+      <span>ESC, ABY ZAMKNĄĆ</span>
+    </div>
+  </aside>
+
+  <main class="page-main">
+    <!-- Compact Masthead -->
+    <section class="hero-masthead" aria-label="Nagłówek podstrony Rankingi">
+      <div class="brand-lockup">
+        <img
+          src="assets/img/logo-dark.png"
+          alt="Re:COUNTER"
+          class="brand-logo"
+          width="1200"
+          height="270"
+          decoding="async"
+        >
+      </div>
+      <div class="hero-divider" aria-hidden="true">
+        <span></span>
+        <i class="diamond"></i>
+        <span></span>
+      </div>
+      <p class="hero-subtitle">
+        <strong>RANKINGI RE:ZERO</strong> &middot; OCENY (1&ndash;10) I TIER LISTY (S&ndash;D) ODCINKÓW ORAZ POSTACI
+      </p>
+    </section>
+
+    <!-- Summary Telemetry Bar -->
+    <section class="stats-strip" aria-label="Podsumowanie ocen">
+      <div class="stat-box">
+        <span class="mini-label">OCENY ODCINKÓW</span>
+        <span class="stat-val" id="stat-ep-rated">0 / 85</span>
+        <span class="stat-sub" id="stat-ep-avg">Średnia: &mdash;</span>
+      </div>
+      <div class="stat-box">
+        <span class="mini-label">TIER LISTA ODCINKÓW</span>
+        <span class="stat-val" id="stat-ep-tiered">0 / 85</span>
+        <span class="stat-sub">Przypisanych do S&ndash;D</span>
+      </div>
+      <div class="stat-box">
+        <span class="mini-label">OCENY POSTACI</span>
+        <span class="stat-val" id="stat-char-rated">0 / 48</span>
+        <span class="stat-sub" id="stat-char-avg">Średnia: &mdash;</span>
+      </div>
+      <div class="stat-box">
+        <span class="mini-label">TIER LISTA POSTACI</span>
+        <span class="stat-val" id="stat-char-tiered">0 / 48</span>
+        <span class="stat-sub">Przypisanych do S&ndash;D</span>
+      </div>
+    </section>
+
+    <!-- Primary Mode Navigation + Global Utility Actions -->
+    <div class="mode-bar">
+      <div class="mode-tabs" role="tablist" aria-label="Tryb rankingów">
+        <button type="button" class="mode-tab is-active" role="tab" aria-selected="true" data-view="episodes">
+          <span>Oceny Odcinków</span>
+          <span class="mode-badge">1&ndash;10</span>
+        </button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-view="tierlist">
+          <span>Tier Lista Odcinków</span>
+          <span class="mode-badge">S&ndash;D</span>
+        </button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-view="characters">
+          <span>Oceny Postaci</span>
+          <span class="mode-badge" id="badge-characters">1&ndash;10</span>
+        </button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-view="char-tierlist">
+          <span>Tier Lista Postaci</span>
+          <span class="mode-badge">S&ndash;D</span>
+        </button>
+      </div>
+
+      <div class="mode-utilities">
+        <button type="button" class="btn-ghost btn-sm" id="btn-export-json" title="Pobierz kopię zapasową swoich ocen i Tier Listy (JSON)">
+          Eksport JSON
+        </button>
+        <label class="btn-ghost btn-sm file-import-label" title="Wczytaj plik JSON z zapisanymi ocenami">
+          Import JSON
+          <input type="file" id="input-import-json" accept="application/json,.json" hidden>
+        </label>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         VIEW 1: OCENY ODCINKÓW (1–10)
+         ===================================================================== -->
+    <section class="view-panel is-active" id="view-episodes" role="tabpanel">
+      <!-- Season Averages + Best Episode -->
+      <div class="season-avg-grid" id="season-avg-grid">
+        <!-- Rendered by script.js -->
+      </div>
+
+      <!-- Filters Toolbar -->
+      <div class="panel-shell">
+        <div class="toolbar-row">
+          <div class="pill-group" id="ep-season-filter" role="group" aria-label="Filtruj sezon">
+            <button type="button" class="pill-btn is-active" data-season="all">Wszystkie</button>
+            <button type="button" class="pill-btn" data-season="1">S1</button>
+            <button type="button" class="pill-btn" data-season="2">S2</button>
+            <button type="button" class="pill-btn" data-season="3">S3</button>
+            <button type="button" class="pill-btn" data-season="4">S4</button>
+          </div>
+
+          <div class="toolbar-right">
+            <input
+              type="search"
+              id="ep-search"
+              class="text-input"
+              placeholder="Szukaj tytułu lub np. S2E20..."
+              aria-label="Szukaj odcinka"
+            >
+            <select id="ep-sort" class="select-input" aria-label="Sortuj odcinki">
+              <option value="order">Kolejność odcinków</option>
+              <option value="score-desc">Najwyżej ocenione</option>
+              <option value="score-asc">Najniżej ocenione</option>
+              <option value="unrated">Tylko nieocenione</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="rating-list" id="episode-rating-list">
+          <!-- Rendered by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 2: TIER LISTA ODCINKÓW (S / A / B / C / D)
+         ===================================================================== -->
+    <section class="view-panel" id="view-tierlist" role="tabpanel" hidden>
+      <div class="tier-toolbar">
+        <div class="tier-toolbar-info">
+          <span class="eyebrow">INTERAKTYWNA TIER LISTA ODCINKÓW</span>
+          <p class="tier-hint">Przeciągaj kafelki myszką albo kliknij kafelek, a potem wybierz wiersz <strong>S / A / B / C / D</strong> (wygodne na telefonie).</p>
+        </div>
+        <div class="tier-toolbar-actions">
+          <button type="button" class="btn-primary btn-sm" id="btn-autofill-tiers" title="Przypisuje ocenione odcinki automatycznie: 9–10 → S, 8 → A, 6–7 → B, 4–5 → C, 1–3 → D">
+            Wypełnij z ocen (1&ndash;10)
+          </button>
+          <button type="button" class="btn-ghost btn-sm" id="btn-clear-tiers">
+            Wyczyść Tier Listę
+          </button>
+        </div>
+      </div>
+
+      <!-- Sticky quick-assign bar when an episode tile is selected by click/tap -->
+      <div class="tier-selection-bar" id="tier-selection-bar" hidden>
+        <div class="tier-sel-info">
+          <span class="mini-label">WYBRANY ODCINEK</span>
+          <strong id="tier-sel-title">S1E18 — From Zero</strong>
+        </div>
+        <div class="tier-sel-buttons">
+          <button type="button" class="tier-assign-btn tier-assign-btn--S" data-assign-tier="S">S</button>
+          <button type="button" class="tier-assign-btn tier-assign-btn--A" data-assign-tier="A">A</button>
+          <button type="button" class="tier-assign-btn tier-assign-btn--B" data-assign-tier="B">B</button>
+          <button type="button" class="tier-assign-btn tier-assign-btn--C" data-assign-tier="C">C</button>
+          <button type="button" class="tier-assign-btn tier-assign-btn--D" data-assign-tier="D">D</button>
+          <button type="button" class="btn-ghost btn-sm" data-assign-tier="">Do puli</button>
+          <button type="button" class="btn-ghost btn-sm" id="btn-cancel-tier-sel">Anuluj</button>
+        </div>
+      </div>
+
+      <!-- Tier Rows S -> D -->
+      <div class="tier-board" id="tier-board">
+        <!-- Rendered by script.js -->
+      </div>
+
+      <!-- Unranked Episode Pool -->
+      <div class="panel-shell tier-pool-shell">
+        <div class="toolbar-row">
+          <div class="pool-title-wrap">
+            <span class="eyebrow">PULA NIEPRZYPISANYCH ODCINKÓW</span>
+            <span class="pool-count" id="pool-count">85 odcinków</span>
+          </div>
+          <div class="pill-group" id="pool-season-filter" role="group" aria-label="Filtruj pulę odcinków">
+            <button type="button" class="pill-btn is-active" data-pool-season="all">Wszystkie</button>
+            <button type="button" class="pill-btn" data-pool-season="1">S1</button>
+            <button type="button" class="pill-btn" data-pool-season="2">S2</button>
+            <button type="button" class="pill-btn" data-pool-season="3">S3</button>
+            <button type="button" class="pill-btn" data-pool-season="4">S4</button>
+          </div>
+        </div>
+
+        <div class="tier-pool-grid" id="tier-pool" data-tier="">
+          <!-- Rendered by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 3: OCENY POSTACI (1–10 + TIER + PLACEHOLDERY NA ZDJĘCIA)
+         ===================================================================== -->
+    <section class="view-panel" id="view-characters" role="tabpanel" hidden>
+      <div class="panel-shell">
+        <div class="toolbar-row">
+          <div class="pill-group" id="char-filter" role="group" aria-label="Filtruj postacie">
+            <button type="button" class="pill-btn is-active" data-char-filter="all">Wszystkie</button>
+            <button type="button" class="pill-btn" data-char-filter="emilia">Obóz Emilii</button>
+            <button type="button" class="pill-btn" data-char-filter="royal">Królewscy / Rycerze</button>
+            <button type="button" class="pill-btn" data-char-filter="witches">Wiedźmy / Kult</button>
+            <button type="button" class="pill-btn" data-char-filter="other">Inni / Własne</button>
+          </div>
+
+          <div class="toolbar-right">
+            <input
+              type="search"
+              id="char-search"
+              class="text-input"
+              placeholder="Szukaj postaci..."
+              aria-label="Szukaj postaci"
+            >
+            <select id="char-sort" class="select-input" aria-label="Sortuj postacie">
+              <option value="score-desc">Najwyżej ocenione</option>
+              <option value="score-asc">Najniżej ocenione</option>
+              <option value="default">Kolejność domyślna</option>
+              <option value="name">Alfabetycznie</option>
+            </select>
+            <button type="button" class="btn-primary btn-sm" id="btn-toggle-add-char">+ Dodaj postać</button>
+          </div>
+        </div>
+
+        <!-- Inline Add Custom Character Form -->
+        <form class="add-char-form" id="add-char-form" hidden>
+          <input type="text" id="new-char-name" class="text-input" placeholder="Imię postaci (np. Felt, Pandora, Reid)" required maxlength="40">
+          <input type="text" id="new-char-role" class="text-input" placeholder="Rola / Obóz (np. Kandydatka, Arcybiskup)" maxlength="50">
+          <button type="submit" class="btn-primary btn-sm">Dodaj</button>
+          <button type="button" class="btn-ghost btn-sm" id="btn-cancel-add-char">Anuluj</button>
+        </form>
+
+        <div class="characters-grid" id="characters-grid">
+          <!-- Rendered by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 4: TIER LISTA POSTACI (S / A / B / C / D)
+         ===================================================================== -->
+    <section class="view-panel" id="view-char-tierlist" role="tabpanel" hidden>
+      <div class="tier-toolbar">
+        <div class="tier-toolbar-info">
+          <span class="eyebrow">INTERAKTYWNA TIER LISTA POSTACI</span>
+          <p class="tier-hint">Przeciągaj karty postaci myszką albo kliknij postać i wybierz <strong>S / A / B / C / D</strong>.</p>
+        </div>
+        <div class="tier-toolbar-actions">
+          <button type="button" class="btn-primary btn-sm" id="btn-autofill-char-tiers" title="Przypisuje ocenione postacie automatycznie: 9–10 → S, 8 → A, 6–7 → B, 4–5 → C, 1–3 → D">
+            Wypełnij z ocen (1&ndash;10)
+          </button>
+          <button type="button" class="btn-ghost btn-sm" id="btn-clear-char-tiers">
+            Wyczyść Tier Listę
+          </button>
+        </div>
+      </div>
+
+      <!-- Sticky quick-assign bar when a character tile is selected -->
+      <div class="tier-selection-bar" id="char-tier-selection-bar" hidden>
+        <div class="tier-sel-info">
+          <span class="mini-label">WYBRANA POSTAĆ</span>
+          <strong id="char-tier-sel-title">Natsuki Subaru</strong>
+        </div>
+        <div class="tier-sel-buttons">
+          <button type="button" class="tier-assign-btn tier-assign-btn--S" data-assign-char-tier="S">S</button>
+          <button type="button" class="tier-assign-btn tier-assign-btn--A" data-assign-char-tier="A">A</button>
+          <button type="button" class="tier-assign-btn tier-assign-btn--B" data-assign-char-tier="B">B</button>
+          <button type="button" class="tier-assign-btn tier-assign-btn--C" data-assign-char-tier="C">C</button>
+          <button type="button" class="tier-assign-btn tier-assign-btn--D" data-assign-char-tier="D">D</button>
+          <button type="button" class="btn-ghost btn-sm" data-assign-char-tier="">Do puli</button>
+          <button type="button" class="btn-ghost btn-sm" id="btn-cancel-char-tier-sel">Anuluj</button>
+        </div>
+      </div>
+
+      <!-- Character Tier Board S -> D -->
+      <div class="tier-board" id="char-tier-board">
+        <!-- Rendered by script.js -->
+      </div>
+
+      <!-- Unranked Characters Pool -->
+      <div class="panel-shell tier-pool-shell">
+        <div class="toolbar-row">
+          <div class="pool-title-wrap">
+            <span class="eyebrow">PULA NIEPRZYPISANYCH POSTACI</span>
+            <span class="pool-count" id="char-pool-count">48 postaci</span>
+          </div>
+          <div class="pill-group" id="char-pool-filter" role="group" aria-label="Filtruj pulę postaci">
+            <button type="button" class="pill-btn is-active" data-char-pool-filter="all">Wszystkie</button>
+            <button type="button" class="pill-btn" data-char-pool-filter="emilia">Obóz Emilii</button>
+            <button type="button" class="pill-btn" data-char-pool-filter="royal">Królewscy / Rycerze</button>
+            <button type="button" class="pill-btn" data-char-pool-filter="witches">Wiedźmy / Kult</button>
+            <button type="button" class="pill-btn" data-char-pool-filter="other">Inni / Własne</button>
+          </div>
+        </div>
+
+        <div class="tier-pool-grid" id="char-tier-pool" data-char-tier="">
+          <!-- Rendered by script.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-note">
+        Wszystkie oceny odcinków, Tier Lista i oceny postaci zapisują się automatycznie w przeglądarce (<code>localStorage</code>) &middot; Możesz zrobić kopię zapasową przyciskiem „Eksport JSON”.
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="bg-audio" preload="metadata"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
