@@ -29,7 +29,10 @@
 
   const PLAYLIST = [
     { file: "assets/audio/Memento.mp3", title: "Memento", subtitle: "nonoc · Re:Zero S2 ED1" },
-    { file: "assets/audio/Greatest_Battle.mp3", title: "Takt of Heroes", subtitle: "Re:Zero Battle OST" }
+    { file: "assets/audio/Greatest_Battle.mp3", title: "Takt of Heroes", subtitle: "Re:Zero Battle OST" },
+    { file: "assets/audio/Reweave.mp3", title: "Reweave", subtitle: "Konomi Suzuki · Re:Zero S3 OP" },
+    { file: "assets/audio/NOX_LUX.mp3", title: "NOX LUX", subtitle: "MYTH & ROID · Re:Zero S3 ED" },
+    { file: "assets/audio/Rondo_of_Love_and_Darkness.mp3", title: "Rondo of Love & Darkness", subtitle: "Kenichiro Suehiro · Re:Zero S1 OST" }
   ];
 
   const TIERS = [
@@ -41,7 +44,7 @@
   ];
 
   // =========================================================================
-  // PEŁNA LISTA 85 ODCINKÓW (S1–S4)
+  // PEŁNA LISTA 85 ODCINKÓW (S1–S4) Z KRÓTKIMI OPISAMI PRZYPOMINAJĄCYMI
   // =========================================================================
   const SEASONS = [
     {
@@ -49,31 +52,31 @@
       roman: "Sezon I",
       short: "S1",
       episodes: [
-        { ep: 1, title: "The End of the Beginning and the Beginning of the End", dur: "49m 30s" },
-        { ep: 2, title: "Reunion with the Witch", dur: "25 min" },
-        { ep: 3, title: "Starting Life from Zero in Another World", dur: "25 min" },
-        { ep: 4, title: "The Happy Roswaal Mansion Family", dur: "25 min" },
-        { ep: 5, title: "The Morning of Our Promise Is Still Distant", dur: "25 min" },
-        { ep: 6, title: "The Sound of Chains", dur: "25 min" },
-        { ep: 7, title: "Natsuki Subaru's Restart", dur: "25 min" },
-        { ep: 8, title: "I Cried, Cried My Lungs Out, and Stopped Crying", dur: "25 min" },
-        { ep: 9, title: "The Meaning of Courage", dur: "25 min" },
-        { ep: 10, title: "Fanatical Methods Like a Demon", dur: "25 min" },
-        { ep: 11, title: "Rem", dur: "25 min" },
-        { ep: 12, title: "Return to the Capital", dur: "25 min" },
-        { ep: 13, title: "Self-Proclaimed Knight Natsuki Subaru", dur: "25 min" },
-        { ep: 14, title: "The Sickness Called Despair", dur: "25m 45s" },
-        { ep: 15, title: "The Outside of Madness", dur: "26 min" },
-        { ep: 16, title: "The Greed of a Pig", dur: "25 min" },
-        { ep: 17, title: "Disgrace in the Extreme", dur: "25 min" },
-        { ep: 18, title: "From Zero", dur: "26 min" },
-        { ep: 19, title: "Battle Against the White Whale", dur: "25 min" },
-        { ep: 20, title: "Wilhelm van Astrea", dur: "25 min" },
-        { ep: 21, title: "A Wager That Defies Despair", dur: "25 min" },
-        { ep: 22, title: "A Flash of Sloth", dur: "25 min" },
-        { ep: 23, title: "Nefarious Sloth", dur: "25 min" },
-        { ep: 24, title: "The Self-Proclaimed Knight and the Greatest Knight", dur: "25 min" },
-        { ep: 25, title: "That's All This Story Is About", dur: "27 min" }
+        { ep: 1, title: "The End of the Beginning and the Beginning of the End", dur: "49m 30s", recap: "Przeniesienie do Luguniki, spotkanie Emilii i Felt oraz pierwsza śmierć u Elsy." },
+        { ep: 2, title: "Reunion with the Witch", dur: "25 min", recap: "Zrozumienie Powrotu przez Śmierć i kolejna próba odzyskania insygniów w magazynie." },
+        { ep: 3, title: "Starting Life from Zero in Another World", dur: "25 min", recap: "Walka z Elsą w magazynie łupów i niespodziewane przybycie Reinharda." },
+        { ep: 4, title: "The Happy Roswaal Mansion Family", dur: "25 min", recap: "Przebudzenie w posiadłości Roswaala — poznanie Rem, Ram i Beatrice." },
+        { ep: 5, title: "The Morning of Our Promise Is Still Distant", dur: "25 min", recap: "Praca lokaja, obietnica randki z Emilią i śmierć z powodu klątwy we śnie." },
+        { ep: 6, title: "The Sound of Chains", dur: "25 min", recap: "Opowieść o czerwonym i niebieskim oni oraz atak Rem z morgensternem w lesie." },
+        { ep: 7, title: "Natsuki Subaru's Restart", dur: "25 min", recap: "Rozpacz po śmierci Rem, skok z klifu i decyzja, by ocalić wszystkich w rezydencji." },
+        { ep: 8, title: "I Cried, Cried My Lungs Out, and Stopped Crying", dur: "25 min", recap: "Załamanie nerwowe Subaru i wzruszająca rozmowa na kolanach Emilii." },
+        { ep: 9, title: "The Meaning of Courage", dur: "25 min", recap: "Wyprawa do wioski Arlam, odkrycie klątwy Mabeastów i zniknięcie Rem w lesie." },
+        { ep: 10, title: "Fanatical Methods Like a Demon", dur: "25 min", recap: "Uwolnienie demonicznej formy Rem i desperacka walka z watahą Mabeastów." },
+        { ep: 11, title: "Rem", dur: "25 min", recap: "Przeszłość bliźniaczek Rem i Ram oraz pokonanie bossa Mabeastów z pomocą Roswaala." },
+        { ep: 12, title: "Return to the Capital", dur: "25 min", recap: "Powrót do stolicy na ceremonię Wyboru Królewskiego i prezentacja wszystkich kandydatek." },
+        { ep: 13, title: "Self-Proclaimed Knight Natsuki Subaru", dur: "25 min", recap: "Upokarzające wystąpienie w pałacu, pojedynek z Juliusem i kłótnia z Emilią." },
+        { ep: 14, title: "The Sickness Called Despair", dur: "25m 45s", recap: "Powrót do posiadłości, odkrycie Kultu Wiedźmy i masakra w wiosce Arlam." },
+        { ep: 15, title: "The Outside of Madness", dur: "26 min", recap: "Pierwsze spotkanie Petelgeuse, tortury Rem i zamarznięty finał z wielkim Puckiem." },
+        { ep: 16, title: "The Greed of a Pig", dur: "25 min", recap: "Bezowocne błaganie o pomoc — zimna lekcja od Crusch, Priscilli i Anastazji." },
+        { ep: 17, title: "Disgrace in the Extreme", dur: "25 min", recap: "Atak Białego Wieloryba, wymazanie Rem z pamięci i śmierć Emilii po zdradzeniu tajemnicy." },
+        { ep: 18, title: "From Zero", dur: "26 min", recap: "Kultowa rozmowa na placu — przemowa Rem i odbudowa Subaru „Od zera”." },
+        { ep: 19, title: "Battle Against the White Whale", dur: "25 min", recap: "Sojusz z obozami Crusch i Anastazji oraz start wielkiego polowania na Wieloryba." },
+        { ep: 20, title: "Wilhelm van Astrea", dur: "25 min", recap: "Bitwa pod drzewem Flügela, przeszłość Wilhelma i Theresii oraz podział Wieloryba na trzy." },
+        { ep: 21, title: "A Wager That Defies Despair", dur: "25 min", recap: "Zwalenie drzewa Flügela, zabicie Białego Wieloryba i pożegnanie z Rem." },
+        { ep: 22, title: "A Flash of Sloth", dur: "25 min", recap: "Atak na kryjówkę Kultu Wiedźmy, odkrycie „Palców” i współpraca z Juliusem." },
+        { ep: 23, title: "Nefarious Sloth", dur: "25 min", recap: "Zasadzka w lesie, opętanie Subaru przez Petelgeuse i tragiczny koniec z ręki Felixa." },
+        { ep: 24, title: "The Self-Proclaimed Knight and the Greatest Knight", dur: "25 min", recap: "Ostatnia pętla — ewakuacja wioski, rozbicie zasadzki i pogodzenie z Juliusem." },
+        { ep: 25, title: "That's All This Story Is About", dur: "27 min", recap: "Ostateczne pokonanie Petelgeuse, rozbrojenie bomb w powozie i wyznanie Emilii." }
       ]
     },
     {
@@ -81,31 +84,31 @@
       roman: "Sezon II",
       short: "S2",
       episodes: [
-        { ep: 1, title: "Each One's Promise", dur: "29 min" },
-        { ep: 2, title: "The Next Location", dur: "26 min" },
-        { ep: 3, title: "The Long-Awaited Reunion", dur: "27 min" },
-        { ep: 4, title: "Parent and Child", dur: "29 min" },
-        { ep: 5, title: "A Step Forward", dur: "27 min" },
-        { ep: 6, title: "The Maiden's Gospel", dur: "26 min" },
-        { ep: 7, title: "Friend", dur: "26 min" },
-        { ep: 8, title: "The Value of Life", dur: "26 min" },
-        { ep: 9, title: "Love Love Love Love Love Love You", dur: "26 min" },
-        { ep: 10, title: "I Know Hell", dur: "26 min" },
-        { ep: 11, title: "The Taste of Death", dur: "26 min" },
-        { ep: 12, title: "The Witches' Tea Party", dur: "27 min" },
-        { ep: 13, title: "The Sound That Makes You Want to Cry", dur: "27 min" },
-        { ep: 14, title: "STRAIGHT BET", dur: "29m 30s" },
-        { ep: 15, title: "Otto Suwen / A Reason to Believe", dur: "29m 30s" },
-        { ep: 16, title: "Nobody Can Lift a Quain Stone Alone", dur: "29m 30s" },
-        { ep: 17, title: "A Journey Through Memories", dur: "29m 30s" },
-        { ep: 18, title: "The Day Betelgeuse Laughed", dur: "29m 30s" },
-        { ep: 19, title: "The Permafrost of the Great Elior Forest", dur: "29m 30s" },
-        { ep: 20, title: "The Beginning of the Sanctuary and the Beginning of the Collapse", dur: "29m 30s" },
-        { ep: 21, title: "Reunion of Roars", dur: "29m 30s" },
-        { ep: 22, title: "Happiness Reflected on the Water's Surface", dur: "29m 30s" },
-        { ep: 23, title: "Love Me Down to My Blood and Guts", dur: "29m 30s" },
-        { ep: 24, title: "CHOOSE ME", dur: "29m 30s" },
-        { ep: 25, title: "Offbeat Steps Under the Moonlight", dur: "29m 30s" }
+        { ep: 1, title: "Each One's Promise", dur: "29 min", recap: "Atak Regulusa i Leya na konwój, zapomnienie Rem i nowy punkt zapisu po walce z Kultem." },
+        { ep: 2, title: "The Next Location", dur: "26 min", recap: "Spotkanie Frederiki w posiadłości i wyjazd po mieszkańców ewakuowanych do Sanktuarium." },
+        { ep: 3, title: "The Long-Awaited Reunion", dur: "27 min", recap: "Przybycie do Sanktuarium, spotkanie Garfiela i pierwsza Herbaciarnia Wiedźmy z Echidną." },
+        { ep: 4, title: "Parent and Child", dur: "29 min", recap: "Pierwsza Próba Subaru — powrót do rodzinnego domu i wzruszające pożegnanie z rodzicami." },
+        { ep: 5, title: "A Step Forward", dur: "27 min", recap: "Reakcja Emilii na Próbę, tajemnica bariery Sanktuarium i atak Elsy w rezydencji." },
+        { ep: 6, title: "The Maiden's Gospel", dur: "26 min", recap: "Powrót do rezydencji po ratunek, zdrada Meili i pojedynek Frederiki z Elsą." },
+        { ep: 7, title: "Friend", dur: "26 min", recap: "Rozmowa z Beatrice w bibliotece, uwięzienie Subaru przez Garfiela i ratunek od Otto." },
+        { ep: 8, title: "The Value of Life", dur: "26 min", recap: "Śnieg w Sanktuarium, wyznanie Powrotu przez Śmierć Echidnie i makabryczny atak Wielkiego Królika." },
+        { ep: 9, title: "Love Love Love Love Love Love You", dur: "26 min", recap: "Złamanie zakazu — nadejście Cienia Zazdrości (Satelli) i pochłonięcie Sanktuarium." },
+        { ep: 10, title: "I Know Hell", dur: "26 min", recap: "Ucieczka z pomocą Otto i Garfiela, konfrontacja z Roswaalem i odkrycie jego planu." },
+        { ep: 11, title: "The Taste of Death", dur: "26 min", recap: "Rzeź w posiadłości, błaganie Beatrice „zabij mnie” i mroczny finał z załamaną Emilią." },
+        { ep: 12, title: "The Witches' Tea Party", dur: "27 min", recap: "Druga Próba („niemożliwa teraźniejszość”) i wielka Herbaciarnia wszystkich 7 Wiedźm." },
+        { ep: 13, title: "The Sound That Makes You Want to Cry", dur: "27 min", recap: "Odrzucenie kontraktu Echidny, słowa Satelli „pokochaj siebie” i wsparcie Otto." },
+        { ep: 14, title: "STRAIGHT BET", dur: "29m 30s", recap: "Zakład z Roswaalem, zdemaskowanie jego manipulacji i plan ratowania obu lokacji naraz." },
+        { ep: 15, title: "Otto Suwen / A Reason to Believe", dur: "29m 30s", recap: "Przeszłość Otto, jego szczera przyjaźń z Subaru i konfrontacja z Garfielem w lesie." },
+        { ep: 16, title: "Nobody Can Lift a Quain Stone Alone", dur: "29m 30s", recap: "Walka Subaru i Otto z Garfielem oraz ujawnienie prawdy o jego matce." },
+        { ep: 17, title: "A Journey Through Memories", dur: "29m 30s", recap: "Próba przeszłości Garfiela, tajemnica Ryuzu i przełamanie jego dawnej traumy." },
+        { ep: 18, title: "The Day Betelgeuse Laughed", dur: "29m 30s", recap: "Pierwsza Próba Emilii — dzieciństwo w lesie Elior, ciotka Fortuna i dawny dobry Geuse." },
+        { ep: 19, title: "The Permafrost of the Great Elior Forest", dur: "29m 30s", recap: "Atak Regulusa i Pandory na las Elior, obłęd Geuse’a i zamrożenie całego lasu." },
+        { ep: 20, title: "The Beginning of the Sanctuary and the Beginning of the Collapse", dur: "29m 30s", recap: "Przeszłość Roswaala, Echidny i Beatrice — narodziny Sanktuarium i przybycie Hektora." },
+        { ep: 21, title: "Reunion of Roars", dur: "29m 30s", recap: "Szturm Elsy i Meili na posiadłość, walka Garfiela z Łowczynią i starcie Ram z Roswaalem." },
+        { ep: 22, title: "Happiness Reflected on the Water's Surface", dur: "29m 30s", recap: "Druga i trzecia Próba Emilii (wizje przyszłości) oraz zniesienie bariery Sanktuarium." },
+        { ep: 23, title: "Love Me Down to My Blood and Guts", dur: "29m 30s", recap: "Płonąca posiadłość, finał pojedynku Garfiela z Elsą oraz walka Ram i Pucka z Roswaalem." },
+        { ep: 24, title: "CHOOSE ME", dur: "29m 30s", recap: "Kultowe „Wybierz mnie!” — wyprowadzenie Beatrice z biblioteki po 400 latach i kontrakt." },
+        { ep: 25, title: "Offbeat Steps Under the Moonlight", dur: "29m 30s", recap: "Zniszczenie Wielkiego Królika z Beatrice, pasowanie Subaru na rycerza i taniec pod księżycem." }
       ]
     },
     {
@@ -113,22 +116,22 @@
       roman: "Sezon III",
       short: "S3",
       episodes: [
-        { ep: 1, title: "Theatrical Malice", dur: "87 min" },
-        { ep: 2, title: "Resolution of Ice and Fire", dur: "24 min" },
-        { ep: 3, title: "Gorgeous Tiger", dur: "24 min" },
-        { ep: 4, title: "The Operation to Retake City Hall", dur: "24 min" },
-        { ep: 5, title: "Muddy Stream", dur: "24 min" },
-        { ep: 6, title: "Conditions of the Knight", dur: "24 min" },
-        { ep: 7, title: "The Most Recent Hero and the Most Ancient Hero", dur: "24 min" },
-        { ep: 8, title: "The Person You Will One Day Fall in Love With", dur: "24 min" },
-        { ep: 9, title: "City Scramble", dur: "24 min" },
-        { ep: 10, title: "The Crusade Against Greed", dur: "24 min" },
-        { ep: 11, title: "Liliana Masquerade", dur: "24 min" },
-        { ep: 12, title: "Regulus Corneas", dur: "24 min" },
-        { ep: 13, title: "Commend of the Warrior", dur: "24 min" },
-        { ep: 14, title: "Theresia van Astrea", dur: "24 min" },
-        { ep: 15, title: "A Repulsive Dinner Banquet", dur: "24 min" },
-        { ep: 16, title: "Results of the Battle for Priestella", dur: "24 min" }
+        { ep: 1, title: "Theatrical Malice", dur: "87 min", recap: "Premiera 90' — wyjazd do Priestelli, zjazd kandydatek i pierwsza makabryczna pętla z Sirius." },
+        { ep: 2, title: "Resolution of Ice and Fire", dur: "24 min", recap: "Walka z Sirius na placu, wejście Reinharda oraz pojawienie się Regulusa i porwanie Emilii." },
+        { ep: 3, title: "Gorgeous Tiger", dur: "24 min", recap: "Poszukiwania Emilii i poruszające spotkanie Garfiela z jego dawno zaginioną matką." },
+        { ep: 4, title: "The Operation to Retake City Hall", dur: "24 min", recap: "Wyprawa po odbicie ratusza, spotkanie Capelli i zakażenie Crusch smoczą krwią." },
+        { ep: 5, title: "Muddy Stream", dur: "24 min", recap: "Szalone przemowy Regulusa do Emilii, ciężka rana Subaru i zalanie części Priestelli." },
+        { ep: 6, title: "Conditions of the Knight", dur: "24 min", recap: "Narada przed kontratakiem, rozmowa Subaru z Al-em i plan przejęcia wieży transmisyjnej." },
+        { ep: 7, title: "The Most Recent Hero and the Most Ancient Hero", dur: "24 min", recap: "Przejęcie głośników i legendarna przemowa Subaru podnosząca na duchu całe miasto." },
+        { ep: 8, title: "The Person You Will One Day Fall in Love With", dur: "24 min", recap: "Podział drużyn na czterech Arcybiskupów i przygotowania do wielkiego kontrataku." },
+        { ep: 9, title: "City Scramble", dur: "24 min", recap: "Start jednoczesnego szturmu na wieże kontrolne — pierwsze starcia z Arcybiskupami." },
+        { ep: 10, title: "The Crusade Against Greed", dur: "24 min", recap: "Wtargnięcie na „ślub” Regulusa — Subaru i Reinhard ruszają na ratunek Emilii." },
+        { ep: 11, title: "Liliana Masquerade", dur: "24 min", recap: "Przeszłość Liliany, starcie Priscilli z Sirius i pieśń przełamująca moc Gniewu." },
+        { ep: 12, title: "Regulus Corneas", dur: "24 min", recap: "Rozgryzienie sekretu nieśmiertelności Regulusa (serca żon) i jego ostateczna klęska." },
+        { ep: 13, title: "Commend of the Warrior", dur: "24 min", recap: "Brutalny pojedynek Garfiela z ośmioramiennym Kurganem i przełamanie własnych granic." },
+        { ep: 14, title: "Theresia van Astrea", dur: "24 min", recap: "Bolesne starcie Wilhelma i Reinharda z wskrzeszoną Theresią oraz jej pożegnanie." },
+        { ep: 15, title: "A Repulsive Dinner Banquet", dur: "24 min", recap: "Walki z Capellą i Arcybiskupami Obżarstwa — trudne starcie Juliusa, Otto i reszty." },
+        { ep: 16, title: "Results of the Battle for Priestella", dur: "24 min", recap: "Pyrrusowe zwycięstwo w Priestelli i szokujący finał — świat zapomniał imię Juliusa." }
       ]
     },
     {
@@ -136,25 +139,25 @@
       roman: "Sezon IV",
       short: "S4",
       episodes: [
-        { ep: 1, title: "The Reason I'm Taking You With Me / Gorgeous Tiger Reloaded", dur: "24 min" },
-        { ep: 2, title: "Overcome Sand Time", dur: "24 min" },
-        { ep: 3, title: "The Keeper of the Watchtower", dur: "24 min" },
-        { ep: 4, title: "The Asterism of the White Starry Sky", dur: "24 min" },
-        { ep: 5, title: "Stick Swinger", dur: "24 min" },
-        { ep: 6, title: "Julius Juukulius", dur: "24 min" },
-        { ep: 7, title: "Walking Out of the Convenience Store and Into a Wondrous World", dur: "24 min" },
-        { ep: 8, title: "Who Are You?", dur: "24 min" },
-        { ep: 9, title: "Empty Shell", dur: "24 min" },
-        { ep: 10, title: "Murder Becomes a Habit", dur: "24 min" },
-        { ep: 11, title: "Re:Zero − Starting Life in Another World", dur: "24 min" },
-        { ep: 12, title: "Talking About What Awaits", dur: "24 min" },
-        { ep: 13, title: "On Your Feet", dur: "24 min" },
-        { ep: 14, title: "Five Obstacles", dur: "24 min" },
-        { ep: 15, title: "The Earnest Star", dur: "24 min" },
-        { ep: 16, title: "Natsuki Subaru", dur: "24 min" },
-        { ep: 17, title: "Good Loser", dur: "24 min" },
-        { ep: 18, title: "Ram", dur: "24 min" },
-        { ep: 19, title: "Shaula / Hero", dur: "45 min" }
+        { ep: 1, title: "The Reason I'm Taking You With Me / Gorgeous Tiger Reloaded", dur: "24 min", recap: "Po Priestelli — decyzja o wyprawie do Wieży Plejad po ratunek dla ofiar Obżarstwa." },
+        { ep: 2, title: "Overcome Sand Time", dur: "24 min", recap: "Przeprawa przez śmiertelne Wydmy Augria, rój Mabeastów i snajperskie strzały z wieży." },
+        { ep: 3, title: "The Keeper of the Watchtower", dur: "24 min", recap: "Dotarcie do Wieży Plejad, spotkanie ekscentrycznej strażniczki Shauli i zasady wieży." },
+        { ep: 4, title: "The Asterism of the White Starry Sky", dur: "24 min", recap: "Odkrycie Ksiąg Umarłych w bibliotece Taygeta i tajemnica pierwszej próby wieży." },
+        { ep: 5, title: "Stick Swinger", dur: "24 min", recap: "Druga próba — spotkanie Pierwszego Świętego Miecza, Reida Astrei, i brutalna lekcja." },
+        { ep: 6, title: "Julius Juukulius", dur: "24 min", recap: "Pojedynek Juliusa z Reidem — upokorzenie i kryzys tożsamości zapomnianego rycerza." },
+        { ep: 7, title: "Walking Out of the Convenience Store and Into a Wondrous World", dur: "24 min", recap: "Szokujący zwrot — Subaru budzi się w wieży z całkowitą amnezją po wyjściu ze sklepu." },
+        { ep: 8, title: "Who Are You?", dur: "24 min", recap: "Pozbawiony wspomnień Subaru nie ufa nikomu i próbuje zrozumieć, kim jest „Natsuki Subaru”." },
+        { ep: 9, title: "Empty Shell", dur: "24 min", recap: "Tajemnicze zgony w wieży, narastająca paranoja i nieudane pętle przetrwania." },
+        { ep: 10, title: "Murder Becomes a Habit", dur: "24 min", recap: "Mroczna spirala podejrzeń, zbrodnia w korytarzach wieży i odkrycie roli Meili." },
+        { ep: 11, title: "Re:Zero − Starting Life in Another World", dur: "24 min", recap: "Konfrontacja w Korytarzu Wspomnień z Louis Arneb i odzyskanie woli walki." },
+        { ep: 12, title: "Talking About What Awaits", dur: "24 min", recap: "Odbudowa zaufania w drużynie i plan równoczesnego pokonania przeszkód wieży." },
+        { ep: 13, title: "On Your Feet", dur: "24 min", recap: "Zmasowany szturm Mabeastów, pojawienie się Cienia Zazdrości i walka o przetrwanie." },
+        { ep: 14, title: "Five Obstacles", dur: "24 min", recap: "Walka na pięciu frontach naraz: Emilia, Ram, Julius, Beatrice i Subaru kontra zagrożenia wieży." },
+        { ep: 15, title: "The Earnest Star", dur: "24 min", recap: "Przełom w mroku wieży i determinacja towarzyszy na skraju całkowitej klęski." },
+        { ep: 16, title: "Natsuki Subaru", dur: "24 min", recap: "Wielki powrót prawdziwego Subaru — zjednoczenie wspomnień i odwrócenie losów bitwy." },
+        { ep: 17, title: "Good Loser", dur: "24 min", recap: "Ostateczne starcie Juliusa z Reidem i przełomowe zwycięstwo w drugiej próbie." },
+        { ep: 18, title: "Ram", dur: "24 min", recap: "Potężny pokaz siły Ram w pojedynku z Leyem Batenkaitosem bez ograniczeń przeszłości." },
+        { ep: 19, title: "Shaula / Hero", dur: "45 min", recap: "Finał 45' — próba Emilii ze smokiem Volcanicą na szczycie wieży i pożegnanie Shauli." }
       ]
     }
   ];
@@ -179,6 +182,7 @@
         shortCode: `${season.short}E${pad2(ep.ep)}`,
         title: ep.title,
         dur: ep.dur,
+        recap: ep.recap || "",
         thumb: `assets/img/ep/${code}.jpg`
       });
     });
@@ -315,10 +319,12 @@
     epSort: document.getElementById("ep-sort"),
     episodeRatingList: document.getElementById("episode-rating-list"),
 
+    btnExportEpPng: document.getElementById("btn-export-ep-png"),
     btnAutofillTiers: document.getElementById("btn-autofill-tiers"),
     btnClearTiers: document.getElementById("btn-clear-tiers"),
     tierSelectionBar: document.getElementById("tier-selection-bar"),
     tierSelTitle: document.getElementById("tier-sel-title"),
+    tierSelRecap: document.getElementById("tier-sel-recap"),
     btnCancelTierSel: document.getElementById("btn-cancel-tier-sel"),
     tierBoard: document.getElementById("tier-board"),
     poolCount: document.getElementById("pool-count"),
@@ -335,6 +341,7 @@
     btnCancelAddChar: document.getElementById("btn-cancel-add-char"),
     charactersGrid: document.getElementById("characters-grid"),
 
+    btnExportCharPng: document.getElementById("btn-export-char-png"),
     btnAutofillCharTiers: document.getElementById("btn-autofill-char-tiers"),
     btnClearCharTiers: document.getElementById("btn-clear-char-tiers"),
     charTierSelectionBar: document.getElementById("char-tier-selection-bar"),
@@ -352,7 +359,10 @@
     audioTrackIdx: document.getElementById("audio-track-idx"),
     audioNext: document.getElementById("audio-next"),
     audioVolume: document.getElementById("audio-volume"),
+    audioProgressTrack: document.getElementById("audio-progress-track"),
     audioProgressFill: document.getElementById("audio-progress-fill"),
+    audioProgressThumb: document.getElementById("audio-progress-thumb"),
+    audioProgressTooltip: document.getElementById("audio-progress-tooltip"),
     bgAudio: document.getElementById("bg-audio"),
     toast: document.getElementById("toast")
   };
@@ -487,6 +497,7 @@
       list = list.filter(
         (e) =>
           e.title.toLowerCase().includes(q) ||
+          e.recap.toLowerCase().includes(q) ||
           e.code.toLowerCase().includes(q) ||
           e.shortCode.toLowerCase().includes(q) ||
           `#${e.overall}`.includes(q)
@@ -530,6 +541,7 @@
           <span>${ep.dur}</span>
         </div>
         <div class="rating-title" title="${ep.title}">${ep.title}</div>
+        <div class="rating-recap">${ep.recap}</div>
       `;
 
       const scoreStrip = createScoreStrip(epRatings[ep.id], (val) => setEpisodeRating(ep.id, val));
@@ -567,6 +579,7 @@
     }
     const ep = EP_MAP.get(selectedTierEpId);
     el.tierSelTitle.textContent = `${ep.shortCode} — ${ep.title}`;
+    if (el.tierSelRecap) el.tierSelRecap.textContent = ep.recap;
     el.tierSelectionBar.hidden = false;
   }
 
@@ -579,7 +592,7 @@
     tile.dataset.epId = ep.id;
 
     const score = epRatings[ep.id];
-    tile.title = `${ep.shortCode} — ${ep.title}${typeof score === "number" ? ` (Ocena: ${score}/10)` : ""}`;
+    tile.title = `${ep.shortCode} — ${ep.title}${typeof score === "number" ? ` (${score}/10)` : ""}\n${ep.recap}`;
     tile.innerHTML = `
       <img src="${ep.thumb}" alt="${ep.shortCode}" width="110" height="62" loading="lazy" decoding="async">
       ${typeof score === "number" ? `<span class="tier-tile-score">${score}</span>` : ""}
@@ -920,7 +933,7 @@
     tile.dataset.charId = ch.id;
 
     const score = charRatings[ch.id];
-    const shortName = ch.name.split(" ")[0];
+    const shortName = getCharShortName(ch.name);
     tile.title = `${ch.name} — ${ch.role}${typeof score === "number" ? ` (Ocena: ${score}/10)` : ""}`;
     tile.innerHTML = `
       <span class="char-tier-tile-monogram">${ch.initials}</span>
@@ -1102,6 +1115,325 @@
     return name.trim().slice(0, 2).toUpperCase() || "RZ";
   }
 
+  function getCharShortName(name) {
+    const trimmed = name.trim();
+    if (trimmed === "Natsuki Subaru") return "Subaru";
+    if (trimmed === "Old Man Rom") return "Rom";
+    if (trimmed === "Kenichi & Naoko Natsuki") return "Rodzice";
+    return trimmed.split(/\s+/)[0] || trimmed;
+  }
+
+  // =========================================================================
+  // EKSPORT TIER LISTY DO OBRAZKA PNG (ODCINKI I POSTACIE)
+  // =========================================================================
+  let isExportingPng = false;
+  const TIER_PNG_COLORS = {
+    S: { bg: "#877ce8", ink: "#060609" },
+    A: { bg: "#f7f8fc", ink: "#060609" },
+    B: { bg: "#a8b4d8", ink: "#060609" },
+    C: { bg: "#6f768c", ink: "#f7f8fc" },
+    D: { bg: "#e0243c", ink: "#f7f8fc" }
+  };
+
+  function loadImageSafe(src) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  function drawCoverImage(ctx, img, dx, dy, dw, dh, alignTop) {
+    const iw = img.naturalWidth || img.width;
+    const ih = img.naturalHeight || img.height;
+    if (!iw || !ih) return;
+    const srcRatio = iw / ih;
+    const dstRatio = dw / dh;
+    let sx = 0;
+    let sy = 0;
+    let sw = iw;
+    let sh = ih;
+    if (srcRatio > dstRatio) {
+      sw = ih * dstRatio;
+      sx = (iw - sw) / 2;
+    } else {
+      sh = iw / dstRatio;
+      sy = alignTop ? 0 : (ih - sh) / 2;
+    }
+    ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+  }
+
+  async function exportTierListAsPng(mode) {
+    if (isExportingPng) return;
+    const isChars = mode === "characters";
+    const allItems = isChars ? getAllCharacters() : ALL_EPISODES;
+    const tierMap = isChars ? charTiers : epTiers;
+    const ratingMap = isChars ? charRatings : epRatings;
+
+    const rowsData = TIERS.map((t) => ({
+      tier: t,
+      items: allItems.filter((item) => tierMap[item.id] === t.key)
+    }));
+
+    const totalPlaced = rowsData.reduce((sum, r) => sum + r.items.length, 0);
+    if (totalPlaced === 0) {
+      showToast(
+        isChars
+          ? "Dodaj najpierw przynajmniej jedną postać do Tier Listy, aby zapisać PNG."
+          : "Dodaj najpierw przynajmniej jeden odcinek do Tier Listy, aby zapisać PNG."
+      );
+      return;
+    }
+
+    isExportingPng = true;
+    showToast("Generowanie obrazka PNG...");
+
+    try {
+      // Parametry układu płótna (1280px szerokości — ostre na Discordzie i Messengerze)
+      const W = 1280;
+      const PAD = 32;
+      const HEADER_H = 84;
+      const FOOTER_H = 38;
+      const LABEL_W = 104;
+      const BOARD_W = W - PAD * 2;
+      const ZONE_W = BOARD_W - LABEL_W;
+      const CELL_PAD = 12;
+      const GAP = 10;
+      const TILE_W = isChars ? 88 : 124;
+      const TILE_H = isChars ? 92 : 70;
+      const COLS = Math.max(1, Math.floor((ZONE_W - CELL_PAD * 2 + GAP) / (TILE_W + GAP)));
+      const MIN_ROW_H = TILE_H + CELL_PAD * 2;
+
+      rowsData.forEach((r) => {
+        const lines = Math.max(1, Math.ceil(r.items.length / COLS));
+        r.height = Math.max(MIN_ROW_H, lines * TILE_H + (lines - 1) * GAP + CELL_PAD * 2);
+      });
+
+      const boardH = rowsData.reduce((sum, r) => sum + r.height, 0);
+      const H = PAD + HEADER_H + boardH + FOOTER_H + PAD;
+
+      // Załaduj logo oraz wszystkie potrzebne miniatury równolegle
+      const logoPromise = loadImageSafe("assets/img/logo-dark.png");
+      const imgCache = new Map();
+      const imgLoads = [];
+      rowsData.forEach((r) => {
+        r.items.forEach((item) => {
+          const src = isChars
+            ? CHARACTER_IMAGES_ENABLED && !item.custom
+              ? `assets/img/chars/${item.id}.jpg`
+              : null
+            : item.thumb;
+          if (src && !imgCache.has(src)) {
+            imgCache.set(src, null);
+            imgLoads.push(
+              loadImageSafe(src).then((loaded) => {
+                imgCache.set(src, loaded);
+              })
+            );
+          }
+        });
+      });
+
+      const [logoImg] = await Promise.all([logoPromise, ...imgLoads]);
+
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        showToast("Nie udało się utworzyć płótna Canvas.");
+        return;
+      }
+
+      // Tło obsydianowe z subtelnym gradientem Re:Zero
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, "#0b0c14");
+      bgGrad.addColorStop(1, "#06060a");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Górna cienka linia ametystowa
+      ctx.fillStyle = "#877ce8";
+      ctx.fillRect(0, 0, W, 3);
+
+      // Nagłówek: logo po lewej, tytuł i statystyka po prawej
+      if (logoImg) {
+        const logoH = 42;
+        const logoW = Math.round(logoH * (logoImg.naturalWidth / logoImg.naturalHeight));
+        ctx.drawImage(logoImg, PAD, PAD + 14, logoW, logoH);
+      } else {
+        ctx.fillStyle = "#f7f8fc";
+        ctx.font = '700 32px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText("Re:COUNTER", PAD, PAD + 44);
+      }
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#f7f8fc";
+      ctx.font = '700 22px "Inter", "Segoe UI", sans-serif';
+      ctx.fillText(isChars ? "TIER LISTA POSTACI RE:ZERO" : "TIER LISTA ODCINKÓW RE:ZERO", W - PAD, PAD + 34);
+
+      ctx.fillStyle = "#9aa0b8";
+      ctx.font = '600 12px "JetBrains Mono", Consolas, monospace';
+      const dateStr = new Date().toLocaleDateString("pl-PL");
+      ctx.fillText(
+        `${totalPlaced} / ${allItems.length} ${isChars ? "POSTACI" : "ODCINKÓW"}  ·  ${dateStr}`,
+        W - PAD,
+        PAD + 56
+      );
+      ctx.textAlign = "left";
+
+      // Plansza Tier Listy
+      const boardX = PAD;
+      let curY = PAD + HEADER_H;
+
+      ctx.fillStyle = "#0a0b11";
+      ctx.fillRect(boardX, curY, BOARD_W, boardH);
+
+      rowsData.forEach((r, rowIdx) => {
+        const palette = TIER_PNG_COLORS[r.tier.key] || { bg: "#877ce8", ink: "#060609" };
+
+        // Kolumna litery Tieru
+        ctx.fillStyle = palette.bg;
+        ctx.fillRect(boardX, curY, LABEL_W, r.height);
+
+        ctx.fillStyle = palette.ink;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = '700 38px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText(r.tier.key, boardX + LABEL_W / 2, curY + r.height / 2 - 8);
+
+        ctx.font = '700 10px "JetBrains Mono", Consolas, monospace';
+        ctx.fillText(r.tier.label.toUpperCase(), boardX + LABEL_W / 2, curY + r.height / 2 + 19);
+
+        // Strefa kafelków
+        const zoneX = boardX + LABEL_W;
+        if (r.items.length === 0) {
+          ctx.fillStyle = "#4c5166";
+          ctx.textAlign = "left";
+          ctx.font = '500 13px "JetBrains Mono", Consolas, monospace';
+          ctx.fillText("—", zoneX + CELL_PAD + 4, curY + r.height / 2);
+        } else {
+          r.items.forEach((item, idx) => {
+            const col = idx % COLS;
+            const line = Math.floor(idx / COLS);
+            const tx = zoneX + CELL_PAD + col * (TILE_W + GAP);
+            const ty = curY + CELL_PAD + line * (TILE_H + GAP);
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(tx, ty, TILE_W, TILE_H);
+            ctx.clip();
+
+            // Tło kafelka
+            ctx.fillStyle = "#121320";
+            ctx.fillRect(tx, ty, TILE_W, TILE_H);
+
+            const src = isChars
+              ? CHARACTER_IMAGES_ENABLED && !item.custom
+                ? `assets/img/chars/${item.id}.jpg`
+                : null
+              : item.thumb;
+            const img = src ? imgCache.get(src) : null;
+
+            if (img) {
+              drawCoverImage(ctx, img, tx, ty, TILE_W, TILE_H, isChars);
+            } else if (isChars) {
+              ctx.fillStyle = "#f7f8fc";
+              ctx.textAlign = "center";
+              ctx.textBaseline = "middle";
+              ctx.font = '700 24px "Cormorant Garamond", Georgia, serif';
+              ctx.fillText(item.initials || "RZ", tx + TILE_W / 2, ty + TILE_H / 2 - 7);
+            }
+
+            // Dolny pasek z podpisem
+            const scrimH = 22;
+            const scrim = ctx.createLinearGradient(tx, ty + TILE_H - scrimH - 6, tx, ty + TILE_H);
+            scrim.addColorStop(0, "rgba(6, 6, 9, 0)");
+            scrim.addColorStop(1, "rgba(6, 6, 9, 0.92)");
+            ctx.fillStyle = scrim;
+            ctx.fillRect(tx, ty + TILE_H - scrimH - 6, TILE_W, scrimH + 6);
+
+            ctx.fillStyle = "#f7f8fc";
+            ctx.textBaseline = "bottom";
+            if (isChars) {
+              ctx.textAlign = "center";
+              ctx.font = '600 11px "Inter", "Segoe UI", sans-serif';
+              ctx.fillText(getCharShortName(item.name), tx + TILE_W / 2, ty + TILE_H - 4, TILE_W - 8);
+            } else {
+              ctx.textAlign = "left";
+              ctx.font = '700 11px "JetBrains Mono", Consolas, monospace';
+              ctx.fillText(item.shortCode, tx + 6, ty + TILE_H - 4);
+            }
+
+            // Odznaka oceny 1–10 w prawym górnym rogu
+            const score = ratingMap[item.id];
+            if (typeof score === "number") {
+              const scoreStr = String(score);
+              const badgeW = scoreStr.length > 1 ? 22 : 17;
+              const badgeH = 16;
+              const bx = tx + TILE_W - badgeW - 3;
+              const by = ty + 3;
+              ctx.fillStyle = "rgba(6, 6, 9, 0.88)";
+              ctx.fillRect(bx, by, badgeW, badgeH);
+              ctx.strokeStyle = "rgba(135, 124, 232, 0.8)";
+              ctx.lineWidth = 1;
+              ctx.strokeRect(bx + 0.5, by + 0.5, badgeW - 1, badgeH - 1);
+              ctx.fillStyle = "#e8e5ff";
+              ctx.textAlign = "center";
+              ctx.textBaseline = "middle";
+              ctx.font = '700 10px "JetBrains Mono", Consolas, monospace';
+              ctx.fillText(scoreStr, bx + badgeW / 2, by + badgeH / 2 + 0.5);
+            }
+
+            ctx.restore();
+
+            // Cienka ramka kafelka
+            ctx.strokeStyle = "rgba(247, 248, 252, 0.28)";
+            ctx.lineWidth = 1;
+            ctx.strokeRect(tx + 0.5, ty + 0.5, TILE_W - 1, TILE_H - 1);
+          });
+        }
+
+        // Pozioma linia podziału między wierszami
+        if (rowIdx < rowsData.length - 1) {
+          ctx.fillStyle = "rgba(247, 248, 252, 0.16)";
+          ctx.fillRect(boardX, curY + r.height - 1, BOARD_W, 1);
+        }
+
+        curY += r.height;
+      });
+
+      // Zewnętrzna ramka planszy
+      ctx.strokeStyle = "rgba(247, 248, 252, 0.34)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(boardX + 0.5, PAD + HEADER_H + 0.5, BOARD_W - 1, boardH - 1);
+
+      // Stopka
+      ctx.textAlign = "right";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#6c7288";
+      ctx.font = '600 11px "JetBrains Mono", Consolas, monospace';
+      ctx.fillText("Re:COUNTER · niekapi.github.io/Re-list", W - PAD, H - PAD + 4);
+
+      // Zapis PNG (bezpieczny try/catch dla ograniczeń CORS na lokalnym file://)
+      try {
+        const dataUrl = canvas.toDataURL("image/png");
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = isChars ? "rezero-tierlista-postacie.png" : "rezero-tierlista-odcinki.png";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast(`Pobrano obrazek: ${a.download}`);
+      } catch (_) {
+        showToast("Przeglądarka blokuje zapis PNG z dysku (file://) — na GitHub Pages pobierze się normalnie!");
+      }
+    } finally {
+      isExportingPng = false;
+    }
+  }
+
   // =========================================================================
   // EKSPORT / IMPORT JSON
   // =========================================================================
@@ -1248,6 +1580,9 @@
     let trackIndex = 0;
     let userPaused = false;
     let unlockArmed = false;
+    let isScrubbing = false;
+    let scrubRatio = 0;
+    let pendingSeekRatio = null;
 
     try {
       const savedIdx = parseInt(localStorage.getItem(STORAGE_KEYS.audioTrack), 10);
@@ -1267,18 +1602,75 @@
       return path.split("/").map(encodeURIComponent).join("/");
     }
 
+    function formatAudioTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "0:00";
+      const total = Math.floor(sec);
+      const m = Math.floor(total / 60);
+      const s = total % 60;
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
     const initVol = parseInt(el.audioVolume.value, 10);
     audio.volume = (Number.isNaN(initVol) ? 35 : initVol) / 100;
     audio.autoplay = !userPaused;
     audio.src = encodeAssetPath(PLAYLIST[trackIndex].file);
 
+    function applyProgressVisual(ratio, active) {
+      const clamped = Math.min(1, Math.max(0, ratio));
+      if (el.audioProgressFill) {
+        el.audioProgressFill.classList.toggle("is-active", active);
+        el.audioProgressFill.style.transform = `scaleX(${clamped.toFixed(4)})`;
+      }
+      if (el.audioProgressThumb) {
+        el.audioProgressThumb.classList.toggle("is-visible", active);
+        el.audioProgressThumb.style.left = `${(clamped * 100).toFixed(2)}%`;
+      }
+      if (el.audioProgressTrack) {
+        el.audioProgressTrack.setAttribute("aria-valuenow", String(Math.round(clamped * 100)));
+      }
+    }
+
     function updateAudioProgress() {
-      if (!el.audioProgressFill) return;
+      if (!el.audioProgressFill || isScrubbing) return;
       const dur = audio.duration;
       const ratio = Number.isFinite(dur) && dur > 0 ? Math.min(1, Math.max(0, audio.currentTime / dur)) : 0;
       const active = !audio.paused || ratio > 0;
-      el.audioProgressFill.classList.toggle("is-active", active);
-      el.audioProgressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      applyProgressVisual(ratio, active);
+    }
+
+    function getRatioFromPointer(evt) {
+      if (!el.audioProgressTrack) return 0;
+      const rect = el.audioProgressTrack.getBoundingClientRect();
+      if (!rect.width) return 0;
+      return Math.min(1, Math.max(0, (evt.clientX - rect.left) / rect.width));
+    }
+
+    function updateScrubTooltip(clientX, ratio) {
+      if (!el.audioProgressTrack || !el.audioProgressTooltip) return;
+      const rect = el.audioProgressTrack.getBoundingClientRect();
+      if (!rect.width) return;
+      const x = Math.min(Math.max(clientX - rect.left, 44), Math.max(44, rect.width - 44));
+      el.audioProgressTooltip.style.left = `${x.toFixed(1)}px`;
+      const dur = audio.duration;
+      if (Number.isFinite(dur) && dur > 0) {
+        el.audioProgressTooltip.textContent = `${formatAudioTime(ratio * dur)} / ${formatAudioTime(dur)}`;
+        el.audioProgressTooltip.classList.add("has-time");
+      } else {
+        el.audioProgressTooltip.classList.remove("has-time");
+      }
+    }
+
+    function seekToRatio(ratio) {
+      const clamped = Math.min(1, Math.max(0, ratio));
+      const dur = audio.duration;
+      if (Number.isFinite(dur) && dur > 0) {
+        audio.currentTime = Math.min(Math.max(0, clamped * dur), Math.max(0, dur - 0.1));
+        pendingSeekRatio = null;
+        applyProgressVisual(clamped, true);
+      } else {
+        pendingSeekRatio = clamped;
+        applyProgressVisual(clamped, true);
+      }
     }
 
     function updateAudioUI() {
@@ -1299,7 +1691,10 @@
     function loadTrack(index, shouldPlay) {
       trackIndex = ((index % PLAYLIST.length) + PLAYLIST.length) % PLAYLIST.length;
       const track = PLAYLIST[trackIndex];
-      if (el.audioProgressFill) el.audioProgressFill.style.transform = "scaleX(0)";
+      pendingSeekRatio = null;
+      isScrubbing = false;
+      if (el.audioProgressTrack) el.audioProgressTrack.classList.remove("is-scrubbing");
+      applyProgressVisual(0, false);
       audio.src = encodeAssetPath(track.file);
       try {
         localStorage.setItem(STORAGE_KEYS.audioTrack, String(trackIndex));
@@ -1320,7 +1715,9 @@
     }
 
     function handleFirstInteraction(evt) {
-      if (el.audioBar.contains(evt.target)) return;
+      if (el.audioBar.contains(evt.target) || (el.audioProgressTrack && el.audioProgressTrack.contains(evt.target))) {
+        return;
+      }
       if (!userPaused && audio.paused) attemptPlay(false);
     }
 
@@ -1392,7 +1789,83 @@
     audio.addEventListener("play", updateAudioUI);
     audio.addEventListener("pause", updateAudioUI);
     audio.addEventListener("timeupdate", updateAudioProgress);
-    audio.addEventListener("loadedmetadata", updateAudioProgress);
+    audio.addEventListener("loadedmetadata", () => {
+      if (pendingSeekRatio !== null && Number.isFinite(audio.duration) && audio.duration > 0) {
+        audio.currentTime = Math.min(Math.max(0, pendingSeekRatio * audio.duration), Math.max(0, audio.duration - 0.1));
+        pendingSeekRatio = null;
+      }
+      updateAudioProgress();
+    });
+
+    if (el.audioProgressTrack) {
+      el.audioProgressTrack.addEventListener("pointerdown", (evt) => {
+        if (evt.pointerType === "mouse" && evt.button !== 0) return;
+        evt.preventDefault();
+        isScrubbing = true;
+        scrubRatio = getRatioFromPointer(evt);
+        el.audioProgressTrack.classList.add("is-scrubbing");
+        try {
+          el.audioProgressTrack.setPointerCapture(evt.pointerId);
+        } catch (_) {
+          // ignoruj
+        }
+        applyProgressVisual(scrubRatio, true);
+        updateScrubTooltip(evt.clientX, scrubRatio);
+      });
+
+      el.audioProgressTrack.addEventListener("pointermove", (evt) => {
+        const ratio = getRatioFromPointer(evt);
+        if (isScrubbing) {
+          scrubRatio = ratio;
+          applyProgressVisual(scrubRatio, true);
+          updateScrubTooltip(evt.clientX, scrubRatio);
+        } else if (evt.pointerType === "mouse") {
+          el.audioProgressTrack.classList.add("is-hovering");
+          updateScrubTooltip(evt.clientX, ratio);
+        }
+      });
+
+      const finishScrub = (evt) => {
+        if (!isScrubbing) return;
+        isScrubbing = false;
+        el.audioProgressTrack.classList.remove("is-scrubbing");
+        try {
+          if (el.audioProgressTrack.hasPointerCapture(evt.pointerId)) {
+            el.audioProgressTrack.releasePointerCapture(evt.pointerId);
+          }
+        } catch (_) {
+          // ignoruj
+        }
+        seekToRatio(scrubRatio);
+        if (!userPaused && audio.paused) {
+          attemptPlay(false);
+        }
+      };
+
+      el.audioProgressTrack.addEventListener("pointerup", finishScrub);
+      el.audioProgressTrack.addEventListener("pointercancel", finishScrub);
+      el.audioProgressTrack.addEventListener("pointerleave", () => {
+        el.audioProgressTrack.classList.remove("is-hovering");
+      });
+
+      el.audioProgressTrack.addEventListener("keydown", (evt) => {
+        const dur = audio.duration;
+        if (!Number.isFinite(dur) || dur <= 0) return;
+        if (evt.key === "ArrowRight") {
+          evt.preventDefault();
+          seekToRatio((audio.currentTime + 5) / dur);
+        } else if (evt.key === "ArrowLeft") {
+          evt.preventDefault();
+          seekToRatio((audio.currentTime - 5) / dur);
+        } else if (evt.key === "Home") {
+          evt.preventDefault();
+          seekToRatio(0);
+        } else if (evt.key === "End") {
+          evt.preventDefault();
+          seekToRatio(1);
+        }
+      });
+    }
 
     el.audioToggle.addEventListener("click", togglePlay);
     el.audioTrackBtn.addEventListener("click", togglePlay);
@@ -1444,7 +1917,8 @@
     renderEpisodeRatings();
   });
 
-  // Kontrolki Tier Listy
+  // Kontrolki Tier Listy Odcinków
+  el.btnExportEpPng.addEventListener("click", () => exportTierListAsPng("episodes"));
   el.btnAutofillTiers.addEventListener("click", autofillTiersFromRatings);
   el.btnClearTiers.addEventListener("click", clearAllTiers);
   el.btnCancelTierSel.addEventListener("click", () => {
@@ -1526,6 +2000,7 @@
   });
 
   // Kontrolki Tier Listy Postaci
+  el.btnExportCharPng.addEventListener("click", () => exportTierListAsPng("characters"));
   el.btnAutofillCharTiers.addEventListener("click", autofillCharTiersFromRatings);
   el.btnClearCharTiers.addEventListener("click", clearAllCharTiers);
   el.btnCancelCharTierSel.addEventListener("click", () => {
