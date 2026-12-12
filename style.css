@@ -629,7 +629,7 @@ body.has-bg-video .bg-image {
 
 .brand-logo {
   display: block;
-  width: min(330px, 74vw);
+  width: min(260px, 68vw);
   height: auto;
   user-select: none;
 }

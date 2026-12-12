@@ -1214,7 +1214,7 @@
       const H = PAD + HEADER_H + boardH + FOOTER_H + PAD;
 
       // Załaduj logo oraz wszystkie potrzebne miniatury równolegle
-      const logoPromise = loadImageSafe("assets/img/logo-dark.png");
+      const logoPromise = loadImageSafe("assets/img/logo-list.png");
       const imgCache = new Map();
       const imgLoads = [];
       rowsData.forEach((r) => {
@@ -1265,7 +1265,7 @@
       } else {
         ctx.fillStyle = "#f7f8fc";
         ctx.font = '700 32px "Cormorant Garamond", Georgia, serif';
-        ctx.fillText("Re:COUNTER", PAD, PAD + 44);
+        ctx.fillText("Re:LIST", PAD, PAD + 44);
       }
 
       ctx.textAlign = "right";
@@ -1414,7 +1414,7 @@
       ctx.textBaseline = "alphabetic";
       ctx.fillStyle = "#6c7288";
       ctx.font = '600 11px "JetBrains Mono", Consolas, monospace';
-      ctx.fillText("Re:COUNTER · niekapi.github.io/Re-list", W - PAD, H - PAD + 4);
+      ctx.fillText("Re:LIST · niekapi.github.io/Re-list", W - PAD, H - PAD + 4);
 
       // Zapis PNG (bezpieczny try/catch dla ograniczeń CORS na lokalnym file://)
       try {
