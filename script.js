@@ -10,7 +10,7 @@
   // =========================================================================
   const SITE_LINKS = {
     main: "https://niekapi.github.io/Re-Counter/",
-    rankings: "https://niekapi.github.io/Re-Counter-Rankings/"
+    rankings: "https://niekapi.github.io/Re-list/"
   };
 
   // Komplet 48/48 gotowych portretów postaci w assets/img/chars/<id>.jpg
