@@ -11,9 +11,10 @@
   const SITE_LINKS = {
     main: "https://niekapi.github.io/Re-Counter/",
     rankings: "https://niekapi.github.io/Re-list/",
-    quiz: "https://niekapi.github.io/Re-quiz/",
-    cut: "https://niekapi.github.io/Re-cut/",
-    if: "https://niekapi.github.io/Re-if/"
+    quiz: "https://niekapi.github.io/Re-Quiz/",
+    cut: "https://niekapi.github.io/Re-Cut/",
+    if: "https://niekapi.github.io/Re-IF/",
+    dle: "https://niekapi.github.io/Re-DLE/"
   };
 
   // Komplet 48/48 gotowych portretów postaci w assets/img/chars/<id>.jpg
@@ -1599,6 +1600,7 @@
     const linkQuiz = document.getElementById("nav-link-quiz");
     const linkCut = document.getElementById("nav-link-cut");
     const linkIf = document.getElementById("nav-link-if");
+    const linkDle = document.getElementById("nav-link-dle");
 
     if (!trigger || !drawer || !backdrop) return;
 
@@ -1608,6 +1610,7 @@
       if (linkQuiz && SITE_LINKS.quiz) linkQuiz.href = SITE_LINKS.quiz;
       if (linkCut && SITE_LINKS.cut) linkCut.href = SITE_LINKS.cut;
       if (linkIf && SITE_LINKS.if) linkIf.href = SITE_LINKS.if;
+      if (linkDle && SITE_LINKS.dle) linkDle.href = SITE_LINKS.dle;
     }
 
     function setOpen(isOpen) {
@@ -1618,7 +1621,7 @@
       backdrop.setAttribute("aria-hidden", String(!isOpen));
     }
 
-    [linkMain, linkRankings, linkQuiz, linkCut, linkIf].forEach((link) => {
+    [linkMain, linkRankings, linkQuiz, linkCut, linkIf, linkDle].forEach((link) => {
       if (!link) return;
       link.addEventListener("click", (evt) => {
         if (evt.metaKey || evt.ctrlKey || evt.shiftKey || evt.altKey || evt.button !== 0) return;
